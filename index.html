@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#3B2416">
 <meta property="og:title" content="Burger Camba · Cardápio">
 <meta property="og:description" content="Hambúrguer artesanal com carne preparada por chef. Peça pelo WhatsApp!">
-<meta property="og:image" content="img/hero.jpg">
-<link rel="icon" href="img/logo.png">
+<meta property="og:image" content="hero.jpg">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -121,9 +121,9 @@ footer a{color:var(--yellow)}
 <body>
 
 <header class="hero">
-  <img class="bgimg" src="img/banner.jpg" alt="" aria-hidden="true">
+  <img class="bgimg" src="banner.jpg" alt="" aria-hidden="true">
   <div class="in">
-    <img class="logo" src="img/logo.png" alt="Burger Camba - Hamburgueria Artesanal">
+    <img class="logo" src="logo.png" alt="Burger Camba - Hamburgueria Artesanal">
     <div><span class="tag">Carne preparada por chef</span></div>
     <div class="status"><span class="dot" id="dot"></span><span id="statusTxt">Seg a Sáb · 18h às 23h45</span></div>
     <p class="info">📍 Três Marias · Campinas/SP</p>
@@ -199,13 +199,13 @@ footer a{color:var(--yellow)}
 const CONFIG = {
   whatsapp: "5519982096010",              // DDI + DDD + número, só dígitos
   ifood: "https://www.ifood.com.br/delivery/campinas-sp/burger-camba-artesanal-vila-sao-luis/1d6473f4-2b9c-478e-8803-bb0aff8c4536",
-  noventaenove: "https://oia.99app.com/dlp9/1nw79q?share_media=WHATSAPP",                         
+  noventaenove: "",                         // cole aqui o link da loja no 99Food (vazio = botão não aparece)
   // Horário: 0=domingo ... 6=sábado. Fecha às 23:45.
   horario: { dias: [1,2,3,4,5,6], abre: "18:00", fecha: "23:45" }
 };
 
 /* Cardápio — para mudar preço, nome ou foto, edite esta lista.
-   img: arquivo dentro da pasta img/ (deixe "" para mostrar um ícone) */
+   img: arquivo dentro da pasta  (deixe "" para mostrar um ícone) */
 const MENU = [
   { id:"simples", nome:"Lanches simples", sub:"Clássicos caprichados, com carne preparada por chef", itens:[
     { id:"xsalada",  nome:"X-Salada Camba",  desc:"Pão, hambúrguer, presunto, cheddar, alface americana e tomate", preco:22.90, img:"x-salada.jpg" },
@@ -223,9 +223,6 @@ const MENU = [
     { id:"bat350", nome:"Batata frita média (350g)", desc:"Porção média de batata frita", preco:25.00, img:"batata.jpg" },
     { id:"batcb",  nome:"Batata, cheddar e crispy de bacon (450g)", desc:"Batata frita com cheddar cremoso e crispy de bacon", preco:35.00, img:"", icon:"🧀" },
     { id:"aneis",  nome:"Anéis de cebola", desc:"Crocantes e dourados", preco:15.00, img:"", icon:"🧅" }
-    { id:"frango",  nome:"8 tiras + fritas", desc:"8 tiras de filé de peito deliciosas e crocantes, tempero do chef e 150g de batatas fritas", preco:45.00, img:"", icon:"🧅" }
-    { id:"frango2",  nome:"12 tiras + fritas", desc:"12 tiras de filé de peito deliciosas e crocantes, tempero do chef e 200g de batatas fritas", preco:65.00, img:"", icon:"🧅" }
-    { id:"frango3",  nome:"16 tiras + fritas", desc:"16 tiras de filé de peito deliciosas e crocantes, tempero do chef e 250g de batatas fritas", preco:85.00, img:"", icon:"🧅" }
   ]},
   { id:"bebidas", nome:"Bebidas", sub:"Bem geladas", lista:true, itens:[
     { id:"coca350", nome:"Coca-Cola 350ml", preco:8 },
@@ -293,7 +290,7 @@ function cardHTML(i, lista){
   const ctrl = q ? `<div class="qty"><button type="button" data-minus="${i.id}" aria-label="Remover um">−</button><span>${q}</span><button type="button" data-plus="${i.id}" aria-label="Adicionar mais um">+</button></div>`
                  : `<button class="add" type="button" data-plus="${i.id}">Adicionar</button>`;
   if (lista) return `<div class="card" id="c-${i.id}"><div class="body"><div><h4>${i.nome}${i.mais18?' <span class="badge">+18</span>':''}</h4><div class="price" style="font-size:15px;margin-top:4px">${BRL(i.preco)}</div></div><div class="row">${ctrl}</div></div></div>`;
-  const ph = i.img ? `<img src="img/${i.img}" alt="${i.nome}" loading="lazy">` : (i.icon || "🍔");
+  const ph = i.img ? `<img src="${i.img}" alt="${i.nome}" loading="lazy">` : (i.icon || "🍔");
   return `<div class="card" id="c-${i.id}"><div class="ph">${ph}</div><div class="body"><h4>${i.nome}${i.tag?` <span class="badge">${i.tag}</span>`:""}</h4>${i.desc?`<p class="desc">${i.desc}</p>`:""}<div class="row"><span class="price">${BRL(i.preco)}</span>${ctrl}</div></div></div>`;
 }
 function renderMenu(){
