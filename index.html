@@ -199,7 +199,7 @@ footer a{color:var(--yellow)}
 const CONFIG = {
   whatsapp: "5519982096010",              // DDI + DDD + número, só dígitos
   ifood: "https://www.ifood.com.br/delivery/campinas-sp/burger-camba-artesanal-vila-sao-luis/1d6473f4-2b9c-478e-8803-bb0aff8c4536",
-  noventaenove: "",                         // cole aqui o link da loja no 99Food (vazio = botão não aparece)
+  noventaenove: "https://oia.99app.com/dlp9/1nw79q?share_media=WHATSAPP",                         
   // Horário: 0=domingo ... 6=sábado. Fecha às 23:45.
   horario: { dias: [1,2,3,4,5,6], abre: "18:00", fecha: "23:45" }
 };
@@ -221,8 +221,11 @@ const MENU = [
   { id:"porcoes", nome:"Porções", sub:"Pra acompanhar (ou dividir… se quiser)", itens:[
     { id:"bat250", nome:"Batata frita (250g)", desc:"Sequinha por fora, macia por dentro", preco:15.00, img:"batata.jpg" },
     { id:"bat350", nome:"Batata frita média (350g)", desc:"Porção média de batata frita", preco:25.00, img:"batata.jpg" },
-    { id:"batcb",  nome:"Batata, cheddar e crispy de bacon (450g)", desc:"Batata frita com cheddar cremoso e crispy de bacon", preco:35.00, img:"", icon:"🧀" },
-    { id:"aneis",  nome:"Anéis de cebola", desc:"Crocantes e dourados", preco:15.00, img:"", icon:"🧅" }
+    { id:"batcb",  nome:"Batata, cheddar e crispy de bacon (450g)", desc:"Batata frita com cheddar cremoso e crispy de bacon", preco:35.00, img:"batata cheddar.jpg" },
+    { id:"aneis",  nome:"Anéis de cebola", desc:"Crocantes e dourados", preco:15.00, img:"cebola.jpg"},
+    { id:"frango1",  nome:"8 Tiras de frango + batata", desc:"8 deliciosas tiras de filé de peito crocantes, com tempero do chef acompanhadas de 150g de batatas fritas sequinhas", preco:45.00, img:"frango fritas.jpg" },
+    { id:"frango2",  nome:"12 Tiras de frango + batata", desc:"12 deliciosas tiras de filé de peito crocantes, com tempero do chef acompanhadas de 200g de batatas fritas sequinhas", preco:65.00, img:"frango fritas.jpg" },
+    { id:"frango3",  nome:"16 Tiras de frango + batata", desc:"16 deliciosas tiras de filé de peito crocantes, com tempero do chef acompanhadas de 250g de batatas fritas sequinhas", preco:85.00, img:"frango fritas.jpg" },
   ]},
   { id:"bebidas", nome:"Bebidas", sub:"Bem geladas", lista:true, itens:[
     { id:"coca350", nome:"Coca-Cola 350ml", preco:8 },
