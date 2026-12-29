@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Burger Camba · Cardápio e pedidos</title>
+<meta name="description" content="Hambúrguer artesanal com carne preparada por chef. Três Marias, Campinas/SP. Monte seu pedido e envie pelo WhatsApp.">
+<meta name="theme-color" content="#3B2416">
+<meta property="og:title" content="Burger Camba · Cardápio">
+<meta property="og:description" content="Hambúrguer artesanal com carne preparada por chef. Peça pelo WhatsApp!">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--brown:#3B2416;--brown2:#2A180E;--brown3:#4E3020;--yellow:#F9C11A;--orange:#D95A0A;--cream:#FFF5E6;--muted:#7A5A44;--green:#25D366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--brown);color:#fff;-webkit-font-smoothing:antialiased;padding-bottom:110px}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* header */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#6b3a1c 0%,var(--brown) 65%)}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;filter:blur(2px)}
+.hero .in{position:relative;text-align:center;padding:28px 16px 26px}
+.hero .logo{width:min(320px,78vw);margin:0 auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+.tag{display:inline-block;margin-top:14px;background:var(--orange);color:#fff;font-weight:800;font-size:13px;letter-spacing:.5px;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;font-size:14px;background:rgba(0,0,0,.28);padding:7px 14px;border-radius:999px}
+.dot{width:10px;height:10px;border-radius:50%;background:#999}
+.dot.on{background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.25)}
+.dot.off{background:#ff6b5b}
+.info{margin-top:10px;font-size:13px;opacity:.9;line-height:1.5}
+
+/* ways to order */
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+.way{border-radius:16px;padding:14px;background:var(--brown3)}
+.way h3{font-size:12px;letter-spacing:1.5px;color:var(--yellow);font-weight:900}
+.way p{font-size:13px;margin-top:6px;line-height:1.35;opacity:.95}
+.way .apps{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.app{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 12px;border-radius:10px;font-weight:900;font-size:13px;text-decoration:none}
+.app.ifood{background:#EA1D2C;color:#fff}.app.n99{background:#FFDE00;color:#1e1e1e}
+.way.wa{background:linear-gradient(135deg,#1f6f3e,#145a31)}
+.way.wa h3{color:#b7f5cd}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;background:rgba(59,36,22,.96);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.08)}
+.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;text-decoration:none;color:#fff;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;background:var(--brown3)}
+.tabs a.active{background:var(--yellow);color:var(--brown)}
+
+/* sections & cards */
+section{padding-top:22px;scroll-margin-top:62px}
+section h2{font-size:22px;font-weight:900;color:var(--yellow);text-transform:uppercase;letter-spacing:.5px}
+section .sub{font-size:13px;opacity:.8;margin-top:4px}
+.list{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.card{display:flex;gap:14px;background:var(--cream);color:var(--brown);border-radius:18px;padding:12px;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.card .ph{flex:0 0 108px;height:108px;border-radius:14px;overflow:hidden;background:#e9d9c3;display:flex;align-items:center;justify-content:center;font-size:44px}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .body{flex:1;min-width:0;display:flex;flex-direction:column}
+.card h4{font-size:17px;font-weight:900;line-height:1.15}
+.card .desc{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.35}
+.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;gap:8px}
+.price{font-weight:900;font-size:18px;color:var(--brown)}
+.badge{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;background:var(--orange);color:#fff;border-radius:6px;padding:3px 7px;margin-left:6px;vertical-align:middle}
+.add{background:var(--yellow);color:var(--brown);font-weight:900;font-size:14px;border-radius:12px;padding:10px 16px}
+.qty{display:flex;align-items:center;gap:4px;background:var(--brown);border-radius:12px;padding:3px}
+.qty button{width:34px;height:34px;border-radius:9px;background:var(--brown3);color:#fff;font-size:20px;font-weight:800;line-height:1}
+.qty span{min-width:26px;text-align:center;color:#fff;font-weight:900}
+.drinks .card{padding:12px 14px}
+.drinks .card .body{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+.drinks .card h4{font-size:15px}
+.drinks .card .row{margin:0;padding:0}
+.note{font-size:12px;opacity:.7;margin-top:10px}
+
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(42,24,14,1) 60%,rgba(42,24,14,0));transform:translateY(120%);transition:transform .25s}
+.bar.show{transform:none}
+.bar button{display:flex;width:100%;max-width:728px;margin:0 auto;align-items:center;justify-content:space-between;background:var(--yellow);color:var(--brown);font-weight:900;font-size:16px;border-radius:16px;padding:16px 18px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.bar .count{background:var(--brown);color:var(--yellow);border-radius:999px;min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;margin-right:10px;padding:0 8px}
+
+/* cart sheet */
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.shade.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;max-height:92vh;overflow:auto;background:var(--cream);color:var(--brown);border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .28s,visibility 0s linear .28s;padding:0 0 calc(18px + env(safe-area-inset-bottom))}
+.sheet{visibility:hidden}.sheet.show{transform:none;visibility:visible;transition:transform .28s,visibility 0s}
+.sheet .in{max-width:760px;margin:0 auto;padding:0 18px}
+.sheet .head{position:sticky;top:0;background:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px;max-width:760px;margin:0 auto;z-index:2}
+.sheet h3{font-size:20px;font-weight:900}
+.close{background:#eadac4;color:var(--brown);width:38px;height:38px;border-radius:50%;font-size:20px;font-weight:900}
+.line{border-bottom:1px solid #e6d5bd;padding:12px 0}
+.line .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.line .nm{font-weight:800;font-size:15px}
+.line .pr{font-weight:800;font-size:14px;color:var(--muted)}
+.line input{margin-top:8px}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:19px;padding:14px 0 4px}
+.small{font-size:12px;color:var(--muted)}
+label{display:block;font-weight:800;font-size:13px;margin:14px 0 6px}
+input,textarea,select{width:100%;font-family:inherit;font-size:15px;color:var(--brown);background:#fff;border:2px solid #e6d5bd;border-radius:12px;padding:12px}
+input:focus,textarea:focus{outline:none;border-color:var(--yellow)}
+textarea{resize:vertical;min-height:70px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{flex:1 1 auto;text-align:center;background:#fff;border:2px solid #e6d5bd;border-radius:12px;padding:11px 10px;font-weight:800;font-size:14px;color:var(--brown)}
+.opt.sel{border-color:var(--brown);background:var(--brown);color:var(--yellow)}
+.pickup{margin-top:14px;background:#fff3cf;border:2px dashed var(--yellow);border-radius:14px;padding:12px;font-size:13px;line-height:1.4}
+.pickup a{color:var(--brown);font-weight:900}
+.send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;background:var(--green);color:#fff;font-weight:900;font-size:17px;border-radius:16px;padding:17px}
+.send svg{width:24px;height:24px}
+.err{color:#b3261e;font-weight:700;font-size:13px;margin-top:8px;display:none}
+.empty{text-align:center;padding:30px 0;color:var(--muted);font-weight:700}
+.warn{background:#ffe2dc;color:#8a1f12;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;margin-top:12px;display:none}
+
+footer{text-align:center;font-size:12px;opacity:.75;padding:30px 16px 10px;line-height:1.6}
+footer a{color:var(--yellow)}
+@media (min-width:640px){.card .ph{flex-basis:132px;height:132px}.list{gap:14px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="bgimg" src="img/banner.jpg" alt="" aria-hidden="true">
+  <div class="in">
+    <img class="logo" src="img/logo.png" alt="Burger Camba - Hamburgueria Artesanal">
+    <div><span class="tag">Carne preparada por chef</span></div>
+    <div class="status"><span class="dot" id="dot"></span><span id="statusTxt">Seg a Sáb · 18h às 23h45</span></div>
+    <p class="info">📍 Três Marias · Campinas/SP</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="ways">
+    <div class="way wa">
+      <h3>RETIRADA</h3>
+      <p>Monte seu pedido aqui, envie pelo WhatsApp e retire quentinho. <b>Tem desconto!</b></p>
+    </div>
+    <div class="way">
+      <h3>DELIVERY</h3>
+      <p>Quer receber em casa? Peça pelos apps:</p>
+      <div class="apps" id="apps"></div>
+    </div>
+  </div>
+</main>
+
+<nav class="tabs" aria-label="Categorias"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="menu"></main>
+
+<footer class="wrap">
+  Burger Camba · Hamburgueria Artesanal<br>
+  Três Marias · Campinas/SP · Seg a Sáb, 18h às 23h45<br>
+  WhatsApp <a id="waFoot" href="#">(19) 98209-6010</a><br>
+  Fotos ilustrativas. Preços sujeitos a alteração.
+</footer>
+
+<div class="bar" id="bar"><button id="openCart" type="button"><span><span class="count" id="barCount">0</span>Ver pedido</span><span id="barTotal">R$ 0,00</span></button></div>
+
+<div class="shade" id="shade"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="head"><h3 id="cartTitle">Seu pedido</h3><button class="close" id="closeCart" type="button" aria-label="Fechar">×</button></div>
+  <div class="in">
+    <div id="lines"></div>
+    <div class="tot"><span>Total</span><span id="total">R$ 0,00</span></div>
+    <p class="small">O desconto da retirada é aplicado pela loja na confirmação do pedido.</p>
+
+    <div class="pickup">🛍️ <b>Pedido para RETIRADA</b> no Três Marias, Campinas/SP.<br>Quer entrega? Peça pelo <span id="pickupApps"></span>.</div>
+
+    <label for="name">Seu nome</label>
+    <input id="name" autocomplete="name" placeholder="Ex.: Maria">
+
+    <label>Forma de pagamento (na retirada)</label>
+    <div class="opts" id="pay">
+      <button type="button" class="opt" data-v="Pix">Pix</button>
+      <button type="button" class="opt" data-v="Cartão">Cartão</button>
+      <button type="button" class="opt" data-v="Dinheiro">Dinheiro</button>
+    </div>
+    <div id="trocoBox" style="display:none">
+      <label for="troco">Troco para quanto?</label>
+      <input id="troco" inputmode="decimal" placeholder="Ex.: R$ 100 (deixe vazio se não precisar)">
+    </div>
+
+    <label for="obs">Observações (opcional)</label>
+    <textarea id="obs" placeholder="Ex.: chego em 20 minutos"></textarea>
+
+    <div class="warn" id="closedWarn">Estamos fechados agora. Você pode enviar o pedido e a gente responde assim que abrir (Seg a Sáb, 18h).</div>
+    <p class="err" id="err"></p>
+    <button class="send" id="send" type="button">
+      <svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.2 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.9 1.2 1.3-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.3 16 26.3zm6-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.6c2 .8 2.7.9 3.7.7a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>
+      Enviar pedido no WhatsApp
+    </button>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   CONFIGURAÇÃO — edite aqui
+   ===================================================== */
+const CONFIG = {
+  whatsapp: "5519982096010",              // DDI + DDD + número, só dígitos
+  ifood: "https://www.ifood.com.br/delivery/campinas-sp/burger-camba-artesanal-vila-sao-luis/1d6473f4-2b9c-478e-8803-bb0aff8c4536",
+  noventaenove: "",                         // cole aqui o link da loja no 99Food (vazio = botão não aparece)
+  // Horário: 0=domingo ... 6=sábado. Fecha às 23:45.
+  horario: { dias: [1,2,3,4,5,6], abre: "18:00", fecha: "23:45" }
+};
+
+/* Cardápio — para mudar preço, nome ou foto, edite esta lista.
+   img: arquivo dentro da pasta img/ (deixe "" para mostrar um ícone) */
+const MENU = [
+  { id:"simples", nome:"Lanches simples", sub:"Clássicos caprichados, com carne preparada por chef", itens:[
+    { id:"xsalada",  nome:"X-Salada Camba",  desc:"Pão, hambúrguer, presunto, cheddar, alface americana e tomate", preco:22.90, img:"x-salada.jpg" },
+    { id:"xbacon",   nome:"X-Bacon Camba",   desc:"Pão, hambúrguer, presunto, cheddar e bacon", preco:27.90, img:"x-bacon.jpg" },
+    { id:"xcasa",    nome:"X-Camba da Casa", desc:"Pão, hambúrguer, cheddar, presunto, alface americana, ovo, tomate e milho verde", preco:32.90, img:"x-casa.jpg" },
+    { id:"xtudo",    nome:"X-Tudo Camba",    desc:"Pão, hambúrguer, ovo, cheddar, presunto, alface americana, tomate, calabresa, bacon e milho verde", preco:37.90, img:"x-tudo.jpg" }
+  ]},
+  { id:"especiais", nome:"Lanches especiais", sub:"Os queridinhos da casa", itens:[
+    { id:"xduplo",    nome:"X-Duplo Camba",    desc:"Tudo em dobro: 2 hambúrgueres, 2 ovos, 2 calabresas, 2 bacons, 2 cheddars, 2 presuntos, 2 alfaces, 2 tomates e 2 milhos verdes", preco:73.90, img:"x-duplo.jpg", tag:"Pra matar a fome" },
+    { id:"xtropical", nome:"X-Tropical Camba", desc:"Pão, hambúrguer, alface americana, abacaxi, mel e queijo coalho", preco:40.00, img:"x-tropical.jpg", tag:"Especial" },
+    { id:"xcostela",  nome:"X-Costela Camba",  desc:"Pão, requeijão, hambúrguer, mussarela, costela desfiada e anéis de cebola", preco:37.00, img:"x-costela.jpg" }
+  ]},
+  { id:"porcoes", nome:"Porções", sub:"Pra acompanhar (ou dividir… se quiser)", itens:[
+    { id:"bat250", nome:"Batata frita (250g)", desc:"Sequinha por fora, macia por dentro", preco:15.00, img:"batata.jpg" },
+    { id:"bat350", nome:"Batata frita média (350g)", desc:"Porção média de batata frita", preco:25.00, img:"batata.jpg" },
+    { id:"batcb",  nome:"Batata, cheddar e crispy de bacon (450g)", desc:"Batata frita com cheddar cremoso e crispy de bacon", preco:35.00, img:"", icon:"🧀" },
+    { id:"aneis",  nome:"Anéis de cebola", desc:"Crocantes e dourados", preco:15.00, img:"", icon:"🧅" }
+  ]},
+  { id:"bebidas", nome:"Bebidas", sub:"Bem geladas", lista:true, itens:[
+    { id:"coca350", nome:"Coca-Cola 350ml", preco:8 },
+    { id:"cocaz350", nome:"Coca-Cola Zero 350ml", preco:8 },
+    { id:"fantal350", nome:"Fanta Laranja 350ml", preco:8 },
+    { id:"fantau350", nome:"Fanta Uva 350ml", preco:8 },
+    { id:"sprite350", nome:"Sprite 350ml", preco:8 },
+    { id:"guara350", nome:"Guaraná 350ml", preco:8 },
+    { id:"agua500", nome:"Água Cristal 500ml", preco:5 },
+    { id:"sprite600", nome:"Sprite 600ml", preco:12 },
+    { id:"coca600", nome:"Coca-Cola 600ml", preco:12 },
+    { id:"coca2l", nome:"Coca-Cola 2L", preco:15 },
+    { id:"cocaz2l", nome:"Coca-Cola Zero 2L", preco:15 },
+    { id:"fantal2l", nome:"Fanta Laranja 2L", preco:13 },
+    { id:"fantau2l", nome:"Fanta Uva 2L", preco:13 },
+    { id:"guara2l", nome:"Guaraná 2L", preco:13 },
+    { id:"brahma", nome:"Brahma 350ml", preco:5, mais18:true },
+    { id:"skol", nome:"Skol 350ml", preco:5, mais18:true }
+  ], nota:"Bebidas alcoólicas: venda proibida para menores de 18 anos." }
+];
+
+/* =====================================================
+   Daqui pra baixo, não precisa mexer
+   ===================================================== */
+const $ = s => document.querySelector(s);
+const BRL = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const ITEMS = {}; MENU.forEach(c => c.itens.forEach(i => ITEMS[i.id] = i));
+let cart = {};       // id -> {q, obs}
+let pay = "";
+const store = { get(k){ try{return JSON.parse(localStorage.getItem(k))}catch(e){return null} }, set(k,v){ try{localStorage.setItem(k,JSON.stringify(v))}catch(e){} } };
+const saved = store.get("camba_cart"); if (saved && typeof saved === "object") { for (const k in saved) if (ITEMS[k] && saved[k].q>0) cart[k]=saved[k]; }
+const savedName = store.get("camba_name"); if (savedName) $("#name").value = savedName;
+
+function waLink(text){ return `https://wa.me/${CONFIG.whatsapp}${text?`?text=${encodeURIComponent(text)}`:""}`; }
+
+/* app buttons */
+function appsHTML(){
+  let h = `<a class="app ifood" href="${CONFIG.ifood}" target="_blank" rel="noopener">iFood</a>`;
+  if (CONFIG.noventaenove) h += `<a class="app n99" href="${CONFIG.noventaenove}" target="_blank" rel="noopener">99Food</a>`;
+  return h;
+}
+$("#apps").innerHTML = appsHTML();
+$("#pickupApps").innerHTML = `<a href="${CONFIG.ifood}" target="_blank" rel="noopener">iFood</a>` + (CONFIG.noventaenove ? ` ou <a href="${CONFIG.noventaenove}" target="_blank" rel="noopener">99Food</a>` : "");
+$("#waFoot").href = waLink("Oi! Vim pelo cardápio digital 🍔");
+
+/* open/closed (horário de Brasília) */
+function isOpen(){
+  try{
+    const p = new Intl.DateTimeFormat("en-GB",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+    const wd = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.find(x=>x.type==="weekday").value];
+    const m = (+p.find(x=>x.type==="hour").value % 24)*60 + (+p.find(x=>x.type==="minute").value);
+    const [ah,am] = CONFIG.horario.abre.split(":").map(Number), [fh,fm] = CONFIG.horario.fecha.split(":").map(Number);
+    return CONFIG.horario.dias.includes(wd) && m >= ah*60+am && m <= fh*60+fm;
+  }catch(e){ return null; }
+}
+const open = isOpen();
+if (open !== null){
+  $("#dot").className = "dot " + (open ? "on" : "off");
+  $("#statusTxt").textContent = open ? "Aberto agora · até 23h45" : "Fechado agora · Seg a Sáb, 18h às 23h45";
+}
+
+/* render menu */
+function cardHTML(i, lista){
+  const q = cart[i.id]?.q || 0;
+  const ctrl = q ? `<div class="qty"><button type="button" data-minus="${i.id}" aria-label="Remover um">−</button><span>${q}</span><button type="button" data-plus="${i.id}" aria-label="Adicionar mais um">+</button></div>`
+                 : `<button class="add" type="button" data-plus="${i.id}">Adicionar</button>`;
+  if (lista) return `<div class="card" id="c-${i.id}"><div class="body"><div><h4>${i.nome}${i.mais18?' <span class="badge">+18</span>':''}</h4><div class="price" style="font-size:15px;margin-top:4px">${BRL(i.preco)}</div></div><div class="row">${ctrl}</div></div></div>`;
+  const ph = i.img ? `<img src="img/${i.img}" alt="${i.nome}" loading="lazy">` : (i.icon || "🍔");
+  return `<div class="card" id="c-${i.id}"><div class="ph">${ph}</div><div class="body"><h4>${i.nome}${i.tag?` <span class="badge">${i.tag}</span>`:""}</h4>${i.desc?`<p class="desc">${i.desc}</p>`:""}<div class="row"><span class="price">${BRL(i.preco)}</span>${ctrl}</div></div></div>`;
+}
+function renderMenu(){
+  $("#tabs").innerHTML = MENU.map((c,k)=>`<a href="#${c.id}" class="${k?"":"active"}">${c.nome}</a>`).join("");
+  $("#menu").innerHTML = MENU.map(c=>`<section id="${c.id}" class="${c.lista?"drinks":""}"><h2>${c.nome}</h2>${c.sub?`<p class="sub">${c.sub}</p>`:""}<div class="list">${c.itens.map(i=>cardHTML(i,c.lista)).join("")}</div>${c.nota?`<p class="note">${c.nota}</p>`:""}</section>`).join("");
+}
+function refreshCard(id){
+  const el = document.getElementById("c-"+id); if (!el) return;
+  const cat = MENU.find(c=>c.itens.some(i=>i.id===id));
+  el.outerHTML = cardHTML(ITEMS[id], cat.lista);
+}
+renderMenu();
+
+/* tabs highlight on scroll */
+const io = new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("active", a.getAttribute("href")==="#"+e.target.id)); const a=document.querySelector(`.tabs a[href="#${e.target.id}"]`); if(a) a.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"}); } }); },{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("main section").forEach(s=>io.observe(s));
+
+/* cart logic */
+function setQ(id, q){
+  if (q<=0) delete cart[id]; else cart[id] = { q, obs: cart[id]?.obs || "" };
+  store.set("camba_cart", cart); refreshCard(id); updateBar(); if ($("#sheet").classList.contains("show")) renderLines();
+}
+document.addEventListener("click", e=>{
+  const p = e.target.closest("[data-plus]"), m = e.target.closest("[data-minus]");
+  if (p) setQ(p.dataset.plus, (cart[p.dataset.plus]?.q||0)+1);
+  if (m) setQ(m.dataset.minus, (cart[m.dataset.minus]?.q||0)-1);
+});
+function totals(){ let n=0,t=0; for(const k in cart){ n+=cart[k].q; t+=cart[k].q*ITEMS[k].preco; } return {n,t}; }
+function updateBar(){ const {n,t}=totals(); $("#barCount").textContent=n; $("#barTotal").textContent=BRL(t); $("#bar").classList.toggle("show", n>0); }
+function renderLines(){
+  const ids = Object.keys(cart);
+  if (!ids.length){ $("#lines").innerHTML = `<p class="empty">Seu pedido está vazio 🍔</p>`; $("#total").textContent=BRL(0); return; }
+  $("#lines").innerHTML = ids.map(id=>{ const i=ITEMS[id], c=cart[id];
+    return `<div class="line"><div class="top"><div><div class="nm">${c.q}× ${i.nome}</div><div class="pr">${BRL(i.preco*c.q)}</div></div><div class="qty"><button type="button" data-minus="${id}" aria-label="Remover um">−</button><span>${c.q}</span><button type="button" data-plus="${id}" aria-label="Adicionar mais um">+</button></div></div>${MENU.find(x=>x.lista&&x.itens.includes(i))?"":`<input data-obs="${id}" value="${(c.obs||"").replace(/"/g,"&quot;")}" placeholder="Alguma observação? (ex.: sem cebola)">`}</div>`;
+  }).join("");
+  $("#total").textContent = BRL(totals().t);
+}
+document.addEventListener("input", e=>{ const o=e.target.closest("[data-obs]"); if(o && cart[o.dataset.obs]){ cart[o.dataset.obs].obs=o.value; store.set("camba_cart",cart); } });
+function openCart(){ renderLines(); $("#sheet").classList.add("show"); $("#shade").classList.add("show"); $("#closedWarn").style.display = open===false ? "block":"none"; }
+function closeCart(){ $("#sheet").classList.remove("show"); $("#shade").classList.remove("show"); }
+$("#openCart").onclick = openCart; $("#closeCart").onclick = closeCart; $("#shade").onclick = closeCart;
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeCart(); });
+
+/* payment */
+$("#pay").addEventListener("click", e=>{ const b=e.target.closest(".opt"); if(!b) return; pay=b.dataset.v; document.querySelectorAll("#pay .opt").forEach(x=>x.classList.toggle("sel",x===b)); $("#trocoBox").style.display = pay==="Dinheiro"?"block":"none"; });
+
+/* send */
+$("#send").onclick = ()=>{
+  const err = $("#err"); err.style.display="none";
+  const name = $("#name").value.trim();
+  if (!Object.keys(cart).length){ err.textContent="Adicione pelo menos um item."; err.style.display="block"; return; }
+  if (!name){ err.textContent="Coloque seu nome para a gente identificar o pedido."; err.style.display="block"; $("#name").focus(); return; }
+  if (!pay){ err.textContent="Escolha a forma de pagamento."; err.style.display="block"; return; }
+  store.set("camba_name", name);
+  const L = ["🍔 *NOVO PEDIDO – Burger Camba*", "🛍️ *Retirada* (cardápio digital)", "", `👤 *Nome:* ${name}`, "", "*Itens:*"];
+  for (const id in cart){ const i=ITEMS[id], c=cart[id]; L.push(`• ${c.q}x ${i.nome} — ${BRL(i.preco*c.q)}`); if (c.obs && c.obs.trim()) L.push(`   _Obs.: ${c.obs.trim()}_`); }
+  L.push("", `💰 *Total:* ${BRL(totals().t)}`, "_(desconto de retirada a confirmar pela loja)_", "", `💳 *Pagamento:* ${pay}`);
+  if (pay==="Dinheiro" && $("#troco").value.trim()) L.push(`💵 *Troco para:* ${$("#troco").value.trim()}`);
+  if ($("#obs").value.trim()) L.push(`📝 *Observações:* ${$("#obs").value.trim()}`);
+  window.location.href = waLink(L.join("\n"));
+};
+updateBar();
+</script>
+</body>
+</html>
