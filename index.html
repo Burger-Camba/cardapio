@@ -207,6 +207,14 @@ const CONFIG = {
 /* Cardápio — para mudar preço, nome ou foto, edite esta lista.
    img: arquivo dentro da pasta  (deixe "" para mostrar um ícone) */
 const MENU = [
+  { id:"combos", nome:"Combos", sub:"Lanche + batata frita + refri lata 350ml", obsPh:"Qual refri? (ex.: Coca-Cola) + observação", itens:[
+    { id:"cxsalada",   nome:"Combo X-Salada Camba",   desc:"X-Salada Camba + batata frita + refrigerante lata 350ml", preco:32.00, img:"combo-x-salada.jpg" },
+    { id:"cxbacon",    nome:"Combo X-Bacon Camba",    desc:"X-Bacon Camba + batata frita + refrigerante lata 350ml", preco:37.00, img:"combo-x-bacon.jpg" },
+    { id:"cxtudo",     nome:"Combo X-Tudo Camba",     desc:"X-Tudo Camba + batata frita + refrigerante lata 350ml", preco:47.00, img:"combo-x-tudo.jpg" },
+    { id:"cxcostela",  nome:"Combo X-Costela Camba",  desc:"X-Costela Camba + batata frita + refrigerante lata 350ml", preco:47.00, img:"combo-x-costela.jpg" },
+    { id:"cxtropical", nome:"Combo X-Tropical Camba", desc:"X-Tropical Camba + batata frita + refrigerante lata 350ml", preco:50.00, img:"combo-x-tropical.jpg" },
+    { id:"cxduplo",    nome:"Combo X-Duplo Camba",    desc:"X-Duplo Camba + batata frita + refrigerante lata 350ml", preco:77.00, img:"combo-x-duplo.jpg", tag:"Pra matar a fome" }
+  ]},
   { id:"simples", nome:"Lanches simples", sub:"Clássicos caprichados, com carne preparada por chef", itens:[
     { id:"xsalada",  nome:"X-Salada Camba",  desc:"Pão, hambúrguer, mussarela, cheddar, alface americana e tomate", preco:22.90, img:"x-salada.jpg" },
     { id:"xbacon",   nome:"X-Bacon Camba",   desc:"Pão, hambúrguer, mussarela, cheddar e bacon", preco:27.90, img:"x-bacon.jpg" },
@@ -327,7 +335,7 @@ function renderLines(){
   const ids = Object.keys(cart);
   if (!ids.length){ $("#lines").innerHTML = `<p class="empty">Seu pedido está vazio 🍔</p>`; $("#total").textContent=BRL(0); return; }
   $("#lines").innerHTML = ids.map(id=>{ const i=ITEMS[id], c=cart[id];
-    return `<div class="line"><div class="top"><div><div class="nm">${c.q}× ${i.nome}</div><div class="pr">${BRL(i.preco*c.q)}</div></div><div class="qty"><button type="button" data-minus="${id}" aria-label="Remover um">−</button><span>${c.q}</span><button type="button" data-plus="${id}" aria-label="Adicionar mais um">+</button></div></div>${MENU.find(x=>x.lista&&x.itens.includes(i))?"":`<input data-obs="${id}" value="${(c.obs||"").replace(/"/g,"&quot;")}" placeholder="Alguma observação? (ex.: sem cebola)">`}</div>`;
+    return `<div class="line"><div class="top"><div><div class="nm">${c.q}× ${i.nome}</div><div class="pr">${BRL(i.preco*c.q)}</div></div><div class="qty"><button type="button" data-minus="${id}" aria-label="Remover um">−</button><span>${c.q}</span><button type="button" data-plus="${id}" aria-label="Adicionar mais um">+</button></div></div>${MENU.find(x=>x.lista&&x.itens.includes(i))?"":`<input data-obs="${id}" value="${(c.obs||"").replace(/"/g,"&quot;")}" placeholder="${(MENU.find(x=>x.itens.includes(i))||{}).obsPh||"Alguma observação? (ex.: sem cebola)"}">`}</div>`;
   }).join("");
   $("#total").textContent = BRL(totals().t);
 }
